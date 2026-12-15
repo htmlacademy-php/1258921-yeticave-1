@@ -147,3 +147,37 @@ function include_template($name, array $data = [])
 
     return $result;
 }
+
+function getData(mysqli $connection, string $sql, int $mode = MYSQLI_ASSOC): array
+{
+    $result = mysqli_query($connection, $sql);
+
+    if (!$result) {
+        $error = mysqli_error($connection);
+        die("Ошибка MySQL: " . $error);
+    }
+    return mysqli_fetch_all($result, $mode);
+}
+
+function getLastActiveLots(mysqli $connection): array
+{
+    $sql_lots = "SELECT
+                l.image_src,
+                l.title,
+                l.start_price,
+                l.expiration_date,
+                c.title AS category
+            FROM lots l
+            JOIN categories c ON l.category_id = c.id
+            WHERE expiration_date > NOW()
+            ORDER BY created_at DESC;";
+
+    return getData($connection, $sql_lots);
+};
+
+function getCategories(mysqli $connection): array
+{
+    $sql = "SELECT title, code FROM categories";
+
+    return getData($connection, $sql);
+}
