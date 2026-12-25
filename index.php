@@ -6,8 +6,17 @@ require_once './functions/helpers.php';
 require_once './mocks/data.php';
 require_once './functions/index.php';
 require_once './functions/consts.php';
+require_once './database/config.php';
 
 date_default_timezone_set('Europe/Moscow');
+
+
+$connection = db_connect("127.0.0.1", "root", "NewPass123", "yeticave", 3306);
+
+$lots = getLastActiveLots($connection);
+
+$categories = getCategories($connection);
+$categories__titles = array_column($categories, 'title');
 
 
 $page_content = include_template('main.php', [
@@ -17,7 +26,7 @@ $page_content = include_template('main.php', [
 
 $layout_content = include_template('./layout/main.php', [
     'page_content' => $page_content,
-    'categories' => $categories,
+    'categories__titles' => $categories__titles,
     'user_name' => $user_name,
     'title' => $title,
     'is_auth' => $is_auth,
