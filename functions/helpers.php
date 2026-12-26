@@ -162,6 +162,7 @@ function getData(mysqli $connection, string $sql, int $mode = MYSQLI_ASSOC): arr
 function getLastActiveLots(mysqli $connection): array
 {
     $sql_lots = "SELECT
+                l.id,
                 l.image_src,
                 l.title,
                 l.start_price,
@@ -180,4 +181,19 @@ function getCategories(mysqli $connection): array
     $sql = "SELECT title, code FROM categories";
 
     return getData($connection, $sql);
+}
+
+function getLotById(mysqli $connection, int $id): ?array
+{
+    $sql = "SELECT l.*, c.title AS category
+            FROM lots l
+            JOIN categories c ON l.category_id = c.id
+            WHERE l.id = ?";
+
+    $stmt = mysqli_prepare($connection, $sql);
+    mysqli_stmt_bind_param($stmt, 'i', $id);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+
+    return mysqli_fetch_assoc($result);
 }
