@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+USE yeticave;
 
 INSERT INTO categories (title, code) VALUES
  ('Доски и лыжи', 'boards'),
@@ -8,9 +10,9 @@ INSERT INTO categories (title, code) VALUES
  ('Разное', 'other');
 
 INSERT INTO users (email, name, password, contact_info) VALUES
- ('jettanyi@gmail.com', 'Jettanyi', 'P8W4AoDTpxXnQdq3DHF6', '{"phone" : "+79208883232"}'),
- ('yndele@gmail.com', 'Yndele', 'XQJhnd3Giy1JRMx6V8eH', '{"phone" : "+79998212345"}'),
- ('clor@gmail.com', 'Clor', 'tcvsQeMoAYhpcu3RFa28', '{"phone" : "+72974332275"}');
+ ('jettanyi@gmail.com', 'Jettanyi', 'P8W4AoDTpxXnQdq3DHF6', '"+79208883232"'),
+ ('yndele@gmail.com', 'Yndele', 'XQJhnd3Giy1JRMx6V8eH', '"+79998212345"'),
+ ('clor@gmail.com', 'Clor', 'tcvsQeMoAYhpcu3RFa28', '"+72974332275"');
 
 
 INSERT INTO lots (title, start_price, image_src, expiration_date, author_id, category_id) VALUES
@@ -25,8 +27,6 @@ INSERT INTO bets (amount, user_id, lot_id) VALUES
   (11500, 1, 2),
   (12500, 3, 2),
   (23433, 2, 3);
-
-
 
 
 SELECT * FROM categories;
@@ -55,5 +55,3 @@ SELECT
 FROM bets
 WHERE lot_id = 3
 ORDER BY created_at DESC;
-
-CREATE FULLTEXT INDEX lots_search ON lots (title, description);

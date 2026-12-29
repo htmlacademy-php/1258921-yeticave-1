@@ -4,20 +4,12 @@ declare(strict_types=1);
 
 /**
  *  @var string[] $categories__titles
+ *  @var array $categories
  */
 ?>
 
 <footer class="main-footer">
-    <nav class="nav">
-        <ul class="nav__list container">
-            <!--заполните этот список из массива категорий-->
-            <?php foreach ($categories__titles as $category): ?>
-                <li class="nav__item">
-                    <a href="pages/all-lots.html"><?= hsc($category) ?></a>
-                </li>
-            <?php endforeach; ?>
-        </ul>
-    </nav>
+<?= include_template('nav.php', ['categories' => $categories]) ?>
     <div class="main-footer__bottom container">
         <div class="main-footer__copyright">
             <p>© 2019, YetiCave</p>
@@ -57,7 +49,7 @@ declare(strict_types=1);
                 </svg>
             </a>
         </div>
-        <a class="main-footer__add-lot button" href="add-lot.html">Добавить лот</a>
+        <a class="main-footer__add-lot button" href="add.php">Добавить лот</a>
         <div class="main-footer__developed-by">
             <span class="visually-hidden">Разработано:</span>
             <a class="logo-academy" href="https://htmlacademy.ru/intensive/php">

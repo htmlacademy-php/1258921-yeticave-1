@@ -9,6 +9,11 @@ require_once './functions/index.php';
 require_once './functions/consts.php';
 require_once './database/config.php';
 
+/**
+ * @var bool $is_auth
+ * @var string $user_name
+ */
+
 date_default_timezone_set('Europe/Moscow');
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -67,10 +72,10 @@ $page_content = include_template('lot.php', [
 
 $layout_content = include_template('./layout/main.php', [
     'page_content' => $page_content,
-    'categories__titles' => array_column($categories, 'title'),
     'user_name' => $user_name,
     'title' => $lot['title'],
     'is_auth' => $is_auth,
+    'categories' => $categories,
 ]);
 
 print($layout_content);

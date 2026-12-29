@@ -137,3 +137,17 @@ function getUserBets(mysqli $connection, int $userId): array
 
     return mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
 }
+
+function getActiveLotsByCategory(mysqli $connection, int $categoryId): array
+{
+    $sql = "SELECT l.id, l.image_src, l.title, l.start_price, l.expiration_date, c.title AS category
+            FROM lots l
+            JOIN categories c ON l.category_id = c.id
+            WHERE l.category_id = ? AND l.expiration_date > NOW()
+            ORDER BY l.created_at DESC";
+
+    $stmt = mysqli_prepare($connection, $sql);
+    mysqli_stmt_execute($stmt, [$categoryId]);
+
+    return mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
+}

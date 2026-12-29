@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit();
         }
 
-        $errors['password'] = 'Вы ввели неверный пароль';
+        $errors['password'] = 'Вы ввели неверный email/пароль';
     }
 }
 
@@ -47,8 +47,8 @@ $page_content = include_template('login.php', [
 
 print(include_template('./layout/main.php', [
     'page_content' => $page_content,
-    'categories__titles' => array_column($categories, 'title'),
     'user_name' => $user_name,
     'title' => 'Вход',
     'is_auth' => $is_auth,
+    'categories' => $categories,
 ]));

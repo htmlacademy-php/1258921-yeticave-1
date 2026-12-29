@@ -10,13 +10,7 @@ declare(strict_types=1);
 
 $invalid = fn(string $name): string => isset($errors[$name]) ? 'form__item--invalid' : '';
 ?>
-<nav class="nav">
-    <ul class="nav__list container">
-        <?php foreach ($categories as $category): ?>
-            <li class="nav__item"><a href="pages/all-lots.html"><?= hsc($category['title']) ?></a></li>
-        <?php endforeach; ?>
-    </ul>
-</nav>
+<?= include_template('nav.php', ['categories' => $categories]) ?>
 <form class="form form--add-lot container <?= $errors ? 'form--invalid' : '' ?>" action="add.php" method="post" enctype="multipart/form-data">
     <h2>Добавление лота</h2>
     <div class="form__container-two">

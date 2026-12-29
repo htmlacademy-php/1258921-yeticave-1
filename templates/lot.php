@@ -14,15 +14,7 @@ $price = (int)($lot['price'] ?? $lot['start_price']);
 $min_bet = $price + (int)$lot['bid_increment'];
 [$hours, $minutes] = get_dt_range($lot['expiration_date']);
 ?>
-<nav class="nav">
-    <ul class="nav__list container">
-        <?php foreach ($categories as $category): ?>
-            <li class="nav__item">
-                <a href="pages/all-lots.html"><?= hsc($category['title']) ?></a>
-            </li>
-        <?php endforeach; ?>
-    </ul>
-</nav>
+<?= include_template('nav.php', ['categories' => $categories]) ?>
 <section class="lot-item container">
     <h2><?= hsc($lot['title']) ?></h2>
     <div class="lot-item__content">
@@ -34,32 +26,30 @@ $min_bet = $price + (int)$lot['bid_increment'];
             <p class="lot-item__description"><?= hsc($lot['description'] ?? '') ?></p>
         </div>
         <div class="lot-item__right">
-            <?php if ($is_auth): ?>
-                <div class="lot-item__state">
-                    <div class="lot-item__timer timer <?= (int)$hours < 1 ? 'timer--finishing' : '' ?>">
-                        <?= "$hours:$minutes" ?>
-                    </div>
-                    <div class="lot-item__cost-state">
-                        <div class="lot-item__rate">
-                            <span class="lot-item__amount">Текущая цена</span>
-                            <span class="lot-item__cost"><?= hsc(formatSum($price)) ?></span>
-                        </div>
-                        <div class="lot-item__min-cost">
-                            Мин. ставка <span><?= hsc(formatSum($min_bet)) ?></span>
-                        </div>
-                    </div>
-                    <?php if ($canBet): ?>
-                        <form class="lot-item__form" action="lot.php?id=<?= (int)$lot['id'] ?>" method="post" autocomplete="off">
-                            <p class="lot-item__form-item form__item <?= isset($errors['cost']) ? 'form__item--invalid' : '' ?>">
-                                <label for="cost">Ваша ставка</label>
-                                <input id="cost" type="text" name="cost" placeholder="<?= $min_bet ?>" value="<?= hsc($cost) ?>">
-                                <span class="form__error"><?= $errors['cost'] ?? '' ?></span>
-                            </p>
-                            <button type="submit" class="button">Сделать ставку</button>
-                        </form>
-                    <?php endif; ?>
+            <div class="lot-item__state">
+                <div class="lot-item__timer timer <?= (int)$hours < 1 ? 'timer--finishing' : '' ?>">
+                    <?= "$hours:$minutes" ?>
                 </div>
-            <?php endif; ?>
+                <div class="lot-item__cost-state">
+                    <div class="lot-item__rate">
+                        <span class="lot-item__amount">Текущая цена</span>
+                        <span class="lot-item__cost"><?= hsc(formatSum($price)) ?></span>
+                    </div>
+                    <div class="lot-item__min-cost">
+                        Мин. ставка <span><?= hsc(formatSum($min_bet)) ?></span>
+                    </div>
+                </div>
+                <?php if ($canBet): ?>
+                    <form class="lot-item__form" action="lot.php?id=<?= (int)$lot['id'] ?>" method="post" autocomplete="off">
+                        <p class="lot-item__form-item form__item <?= isset($errors['cost']) ? 'form__item--invalid' : '' ?>">
+                            <label for="cost">Ваша ставка</label>
+                            <input id="cost" type="text" name="cost" placeholder="<?= $min_bet ?>" value="<?= hsc($cost) ?>">
+                            <span class="form__error"><?= $errors['cost'] ?? '' ?></span>
+                        </p>
+                        <button type="submit" class="button">Сделать ставку</button>
+                    </form>
+                <?php endif; ?>
+            </div>
         </div>
         <div class="history">
             <h3>История ставок (<span><?= count($bets) ?></span>)</h3>

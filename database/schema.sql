@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 create DATABASE yeticave
   DEFAULT CHARACTER SET utf8mb4
   DEFAULT COLLATE utf8mb4_unicode_ci;
@@ -17,10 +19,6 @@ CREATE TABLE users (
   name VARCHAR(128),
   password VARCHAR(255),
   contact_info JSON
-  -- created_lots INT,
-  -- bet_id INT,
-  -- FOREIGN KEY (created_lots) REFERENCES lots (id),
-  -- FOREIGN KEY (bet_id) REFERENCES bets (id)
 );
 
 CREATE TABLE lots (
@@ -50,3 +48,5 @@ CREATE TABLE bets (
   FOREIGN KEY (user_id) REFERENCES users (id),
   FOREIGN KEY (lot_id) REFERENCES lots (id)
 );
+
+CREATE FULLTEXT INDEX lots_search ON lots (title, description);

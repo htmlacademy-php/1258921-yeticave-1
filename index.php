@@ -8,6 +8,11 @@ require_once './functions/session.php';
 require_once './functions/index.php';
 require_once './functions/consts.php';
 require_once './database/config.php';
+/**
+ * @var bool $is_auth
+ * @var string $user_name
+ * @var string $title
+ */
 
 date_default_timezone_set('Europe/Moscow');
 
@@ -32,6 +37,7 @@ $layout_content = include_template('./layout/main.php', [
     'user_name' => $user_name,
     'title' => $title,
     'is_auth' => $is_auth,
+    'categories' => $categories,
 ]);
 
 print($layout_content);

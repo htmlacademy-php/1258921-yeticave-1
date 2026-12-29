@@ -6,13 +6,7 @@
  */
 ?>
 
-<nav class="nav">
-    <ul class="nav__list container">
-        <?php foreach ($categories as $category): ?>
-            <li class="nav__item"><a href="pages/all-lots.html"><?= hsc($category['title']) ?></a></li>
-        <?php endforeach; ?>
-    </ul>
-</nav>
+<?= include_template('nav.php', ['categories' => $categories]) ?>
 <section class="rates container">
     <h2>Мои ставки</h2>
     <table class="rates__list">

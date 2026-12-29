@@ -9,6 +9,11 @@ require_once './functions/index.php';
 require_once './functions/consts.php';
 require_once './database/config.php';
 
+/**
+ * @var bool $is_auth
+ * @var string $user_name
+ */
+
 if ($is_auth) {
     http_response_code(403);
     exit();
@@ -52,8 +57,8 @@ $page_content = include_template('sign-up.php', [
 
 print(include_template('./layout/main.php', [
     'page_content' => $page_content,
-    'categories__titles' => array_column($categories, 'title'),
     'user_name' => $user_name,
     'title' => 'Регистрация',
     'is_auth' => $is_auth,
+    'categories' => $categories,
 ]));

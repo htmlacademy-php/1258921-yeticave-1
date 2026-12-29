@@ -9,7 +9,7 @@ declare(strict_types=1);
  * @var string $main_header
  * @var string $page_content
  * @var string $main_footer
- * @var string[] $categories__titles
+ * @var array $categories
  */
 
 $main_header = include_template('./layout/_main-header.php', [
@@ -19,7 +19,7 @@ $main_header = include_template('./layout/_main-header.php', [
 ]);
 
 $main_footer = include_template('./layout/_main-footer.php', [
-    'categories__titles' => $categories__titles,
+    'categories' => $categories,
 ]);
 ?>
 
