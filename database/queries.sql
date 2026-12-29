@@ -55,3 +55,5 @@ SELECT
 FROM bets
 WHERE lot_id = 3
 ORDER BY created_at DESC;
+
+CREATE FULLTEXT INDEX lots_search ON lots (title, description);
